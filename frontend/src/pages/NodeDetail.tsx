@@ -25,7 +25,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => clsx(
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-blue-600/30 border-blue-500 text-blue-200'
       : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white',
@@ -441,7 +441,7 @@ function CommandConsoleModal({
         <form onSubmit={submit} className="space-y-3 border-b border-gray-800 pb-4 mb-4">
           <div className="flex gap-2">
             <select value={type} onChange={e => setType(e.target.value)}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+              className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500">
               <option value="restart_service">Restart service</option>
               <option value="kill_process">Kill process</option>
               <option value="reboot">Reboot node</option>
@@ -450,11 +450,11 @@ function CommandConsoleModal({
             </select>
             {type === 'restart_service' && (
               <input value={serviceName} onChange={e => setServiceName(e.target.value)} required placeholder="Service name"
-                className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-blue-500" />
+                className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:border-blue-500" />
             )}
             {type === 'kill_process' && (
               <input type="number" value={pid} onChange={e => setPid(e.target.value)} required placeholder="PID"
-                className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:border-blue-500" />
+                className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:border-blue-500" />
             )}
           </div>
           {(type === 'reboot' || type === 'shutdown') && (
@@ -497,11 +497,11 @@ function CommandConsoleModal({
                 {c.created_by ? ` · by ${c.created_by}` : ''}
               </p>
               {Object.keys(c.payload || {}).length > 0 && (
-                <pre className="bg-gray-900 border border-gray-800 rounded-md px-2 py-1.5 text-xs text-white font-mono whitespace-pre-wrap break-words mb-2">
+                <pre className="bg-gray-900 border border-gray-800 rounded-md px-2 py-1.5 text-xs text-white font-mono whitespace-pre-wrap wrap-break-word mb-2">
                   {JSON.stringify(c.payload, null, 2)}
                 </pre>
               )}
-              <pre className="bg-gray-900 border border-gray-800 rounded-md px-2 py-1.5 text-xs text-white font-mono whitespace-pre-wrap break-words min-h-[1.5rem]">
+              <pre className="bg-gray-900 border border-gray-800 rounded-md px-2 py-1.5 text-xs text-white font-mono whitespace-pre-wrap wrap-break-word min-h-6">
                 {c.result?.output || (isInFlight(c) ? "Waiting on the node's next check-in (this can take up to a minute)…" : '—')}
               </pre>
             </div>
@@ -1272,7 +1272,7 @@ export default function NodeDetail() {
                 onBlur={saveDisplayName}
                 onKeyDown={e => e.key === 'Enter' && saveDisplayName()}
                 autoFocus
-                className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xl font-bold text-white focus:outline-none focus:border-blue-500"
+                className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xl font-bold text-white focus:outline-hidden focus:border-blue-500"
               />
             ) : (
               <h1 className="text-xl font-bold text-white cursor-pointer" onClick={() => setEditingName(true)}>
@@ -1349,7 +1349,7 @@ export default function NodeDetail() {
             placeholder={`Search ${tab}…`}
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }}
-            className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-56 focus:outline-none focus:border-blue-500"
+            className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-56 focus:outline-hidden focus:border-blue-500"
           />
         )}
       </div>
@@ -1457,7 +1457,7 @@ export default function NodeDetail() {
                   id="software-per-page"
                   value={pageSize}
                   onChange={e => changePageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -1505,7 +1505,7 @@ export default function NodeDetail() {
                   id="processes-per-page"
                   value={pageSize}
                   onChange={e => changePageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -1570,7 +1570,7 @@ export default function NodeDetail() {
                     id="ports-per-page"
                     value={pageSize}
                     onChange={e => changePageSize(Number(e.target.value))}
-                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                   >
                     {PAGE_SIZE_OPTIONS.map(size => (
                       <option key={size} value={size}>{size}</option>
@@ -1675,7 +1675,7 @@ export default function NodeDetail() {
                     id="metrics-per-page"
                     value={pageSize}
                     onChange={e => changePageSize(Number(e.target.value))}
-                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                   >
                     {PAGE_SIZE_OPTIONS.map(size => (
                       <option key={size} value={size}>{size}</option>
@@ -1729,7 +1729,7 @@ export default function NodeDetail() {
                     id="network-per-page"
                     value={pageSize}
                     onChange={e => changePageSize(Number(e.target.value))}
-                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                    className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                   >
                     {PAGE_SIZE_OPTIONS.map(size => (
                       <option key={size} value={size}>{size}</option>
@@ -1789,7 +1789,7 @@ export default function NodeDetail() {
                   id="commands-per-page"
                   value={pageSize}
                   onChange={e => changePageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -1853,7 +1853,7 @@ export default function NodeDetail() {
                   id="speedtests-per-page"
                   value={pageSize}
                   onChange={e => changePageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-blue-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-blue-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -1885,7 +1885,7 @@ export default function NodeDetail() {
                   <td data-label="Upload" className="px-5 py-2.5 text-white text-xs font-mono">{s.upload_mbps !== null ? `${s.upload_mbps.toFixed(1)} Mbps` : '—'}</td>
                   <td data-label="Latency" className="px-5 py-2.5 text-white text-xs font-mono">{s.latency_ms !== null ? `${s.latency_ms.toFixed(0)} ms` : '—'}</td>
                   <td data-label="Jitter" className="px-5 py-2.5 text-white text-xs font-mono">{s.jitter_ms !== null ? `${s.jitter_ms.toFixed(0)} ms` : '—'}</td>
-                  <td data-label="Server" className="px-5 py-2.5 text-white text-xs max-w-[12rem] truncate" title={s.server_fqdn || s.error || ''}>{s.server_fqdn || s.error || '—'}</td>
+                  <td data-label="Server" className="px-5 py-2.5 text-white text-xs max-w-48 truncate" title={s.server_fqdn || s.error || ''}>{s.server_fqdn || s.error || '—'}</td>
                   <td data-label="Trigger" className="px-5 py-2.5 text-white text-xs capitalize">{s.triggered_by}</td>
                   <td data-label="Ran" className="px-5 py-2.5 text-white text-xs">{fmtTime(s.created_at)}</td>
                 </tr>

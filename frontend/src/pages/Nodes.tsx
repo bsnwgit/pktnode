@@ -198,7 +198,7 @@ export default function Nodes() {
             onChange={e => setQ(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && load()}
             placeholder="Search hostname…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
           />
         </div>
       </div>

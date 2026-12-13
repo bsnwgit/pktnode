@@ -90,7 +90,7 @@ function NumberField({ value, onChange }: { value: number; onChange: (v: number)
       type="number" min={0} max={100}
       value={value}
       onChange={e => onChange(parseFloat(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     />
   )
 }
@@ -249,7 +249,7 @@ function RuleForm({
           <select
             value={form.rule_type}
             onChange={e => setRuleType(e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           >
             {RULE_TYPES.map(rt => <option key={rt.value} value={rt.value}>{rt.label}</option>)}
           </select>
@@ -261,7 +261,7 @@ function RuleForm({
             value={form.name}
             onChange={e => set('name', e.target.value)}
             placeholder="My alert rule"
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div className="sm:col-span-2">
@@ -269,7 +269,7 @@ function RuleForm({
           <input
             value={form.description}
             onChange={e => set('description', e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
@@ -277,7 +277,7 @@ function RuleForm({
           <select
             value={form.severity}
             onChange={e => set('severity', e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           >
             <option value="info">Info</option>
             <option value="warning">Warning</option>
@@ -290,7 +290,7 @@ function RuleForm({
             type="number" min="1" max="1440"
             value={form.cooldown_min}
             onChange={e => set('cooldown_min', e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <div>
@@ -299,7 +299,7 @@ function RuleForm({
             type="number" min="1" max="1440"
             value={form.time_window_min}
             onChange={e => set('time_window_min', e.target.value)}
-            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
         </div>
       </div>
@@ -367,7 +367,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => [
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-blue-600/30 border-blue-500 text-blue-200'
       : 'bg-gray-800 border-gray-700 text-white hover:text-white',
@@ -548,7 +548,7 @@ export default function Alerts() {
             placeholder="Search alerts…"
             value={search}
             onChange={e => { setSearch(e.target.value); setEventsPage(1); setHistoryPage(1) }}
-            className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-56 focus:outline-none focus:border-blue-500"
+            className="text-xs bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-56 focus:outline-hidden focus:border-blue-500"
           />
         )}
       </div>
@@ -573,7 +573,7 @@ export default function Alerts() {
                 id="events-per-page"
                 value={eventsPageSize}
                 onChange={e => changeEventsPageSize(Number(e.target.value))}
-                className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
               >
                 {PAGE_SIZE_OPTIONS.map(size => (
                   <option key={size} value={size}>{size}</option>
@@ -601,7 +601,7 @@ export default function Alerts() {
                 id="history-per-page"
                 value={historyPageSize}
                 onChange={e => changeHistoryPageSize(Number(e.target.value))}
-                className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
               >
                 {PAGE_SIZE_OPTIONS.map(size => (
                   <option key={size} value={size}>{size}</option>
