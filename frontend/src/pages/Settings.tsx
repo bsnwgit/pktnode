@@ -51,7 +51,7 @@ function TextInput({ value, onChange, placeholder = '', secret = false, mono = f
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
       disabled={disabled}
-      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''} ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
+      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''} ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
     />
   )
 }
@@ -64,7 +64,7 @@ function NumberInput({ value, onChange, min, max }: {
       type="number" min={min} max={max}
       value={value}
       onChange={e => onChange(parseInt(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     />
   )
 }
@@ -88,7 +88,7 @@ function SelectInput({ value, onChange, options }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     >
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -620,7 +620,7 @@ function CertTextarea({ value, onChange, rows = 4, placeholder = 'MIIDp…', sec
         onChange={e => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {dragging && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg pointer-events-none">
@@ -661,7 +661,7 @@ function MetadataPasteBox({ onParsed }: {
         onChange={e => handleChange(e.target.value)}
         rows={5}
         placeholder={'<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" …>'}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {status === 'ok'    && <p className="text-xs text-emerald-400">✓ {msg}</p>}
       {status === 'error' && <p className="text-xs text-red-400">✗ {msg}</p>}
@@ -1663,7 +1663,7 @@ export default function Settings() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -1808,7 +1808,7 @@ export default function Settings() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -1854,7 +1854,7 @@ export default function Settings() {
               onChange={e => set('disk_exclude_mounts', e.target.value.split('\n').map(l => l.trim()).filter(Boolean))}
               placeholder={'/snap/*\n/dev'}
               spellCheck={false}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500"
             />
           </Field>
           <Field label="Manual cleanup" hint="Immediately purge alert events older than the retention period above, and metrics history older than 90 days">
@@ -2189,7 +2189,7 @@ export default function Settings() {
               </Field>
               <Field label="Payload template" hint="Jinja2 template; vars: alert_name, message, severity, fired_at">
                 <textarea value={str('notify_webhook_payload_template')} onChange={e => set('notify_webhook_payload_template', e.target.value)}
-                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
               </Field>
               <SendTestButton channel="webhook" />
             </>
@@ -2504,7 +2504,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         </div>
         <button
           onClick={() => onToggleSSL(!sslEnabled)}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${sslEnabled ? 'bg-blue-600' : 'bg-gray-600'}`}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-hidden ${sslEnabled ? 'bg-blue-600' : 'bg-gray-600'}`}
         >
           <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${sslEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
         </button>
@@ -2514,7 +2514,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -2529,7 +2529,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-white">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0"></span>
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0"></span>
           No certificate installed · running HTTP
         </div>
       )}
@@ -2553,7 +2553,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
             <label className="block text-xs text-gray-400 mb-1">Passphrase</label>
             <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div className="flex items-center gap-3">
             <button onClick={uploadPfx} disabled={!pfxReady || uploading}
@@ -2645,12 +2645,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
           <div>
             <label className="text-xs text-white block mb-1">Username</label>
             <input value={form.username} onChange={e => setF('username', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Email</label>
             <input type="email" value={form.email} onChange={e => setF('email', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">
@@ -2658,12 +2658,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
             </label>
             <input type="password" value={form.password} onChange={e => setF('password', e.target.value)}
               placeholder={editing ? '••••••••' : 'Required'}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Role</label>
             <select value={form.role} onChange={e => setF('role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500">
               {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
@@ -2711,12 +2711,12 @@ function ResetPasswordModal({ user, onClose }: ResetPwProps) {
           <div>
             <label className="text-xs text-white block mb-1">New Password</label>
             <input type="password" value={pw} onChange={e => setPw(e.target.value)} required autoFocus
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Confirm Password</label>
             <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           {err && <p className="text-red-400 text-xs">{err}</p>}
           <div className="flex justify-end gap-3 pt-2">
@@ -2836,7 +2836,7 @@ function UsersTab() {
         <p className="text-xs text-gray-500">Local accounts only — Okta SSO users are managed in Okta</p>
         <div className="flex items-center gap-2 ml-auto">
           <input value={userFilter} onChange={e => setUserFilter(e.target.value)} placeholder="Filter users…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           {userFilter && <button onClick={() => setUserFilter('')} className="text-xs text-white hover:text-white">✕</button>}
           <button onClick={() => setModal('create')}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-lg transition-colors">

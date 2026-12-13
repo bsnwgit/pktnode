@@ -102,6 +102,7 @@ session of their own kind does).
   at runtime, only to produce the binaries `install.sh` serves
 - Ubuntu Server 22.04/24.04 LTS (install.sh targets apt; adapt for other
   distros)
+- Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4)
 
 ## Installation
 

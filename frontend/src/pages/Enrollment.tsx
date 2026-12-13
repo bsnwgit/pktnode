@@ -34,18 +34,18 @@ function NewTokenModal({ onClose, onCreated }: { onClose: () => void; onCreated:
           <div>
             <label className="text-xs text-white block mb-1">Label</label>
             <input value={label} onChange={e => setLabel(e.target.value)} placeholder="e.g. Finance laptops, Q3 rollout"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs text-white block mb-1">Expires in (days)</label>
               <input type="number" min={1} value={expiresDays} onChange={e => setExpiresDays(e.target.value)} placeholder="Never"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
             <div>
               <label className="text-xs text-white block mb-1">Max uses</label>
               <input type="number" min={1} value={maxUses} onChange={e => setMaxUses(e.target.value)} placeholder="Unlimited"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
             </div>
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
